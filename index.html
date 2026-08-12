@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pastor Emeritus Paul Buntyn — Life. Faith. Legacy.</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Bebas+Neue&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    :root {
+      --black: #0a0806;
+      --deep-red: #8B1A1A;
+      --red: #ff1616;
+      --gold: #B8860B;
+      --gold-light: #DAA520;
+      --tan: #8B6914;
+      --tan-light: #C8A96E;
+      --cream: #F5EFE0;
+      --blue-deep: #1A2744;
+      --blue: #1C3A6B;
+      --blue-light: #2E5BA8;
+      --white: #FAFAF7;
+      --stone: #2D2419;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: 'Source Serif 4', Georgia, serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    .cursor {
+      width: 12px;
+      height: 12px;
+      background: var(--red);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, background 0.2s;
+    }
+
+    .cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.35;
+      mix-blend-mode: overlay;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 20px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(184, 134, 11, 0.2);
+      background: rgba(10, 8, 6, 0.88);
+      backdrop-filter: blur(20px);
+    }
+
+    .nav-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 4px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.65;
+      transition: opacity 0.3s, color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--red);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--gold-light);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 130px 80px 80px;
+      gap: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--red);
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--white);
+      text-shadow: 0 0 80px rgba(196, 30, 58, 0.2);
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--red), transparent);
+    }
+
+    .hero-divider-ornament {
+      font-size: 1.2rem;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 1.8vw, 1.35rem);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--tan-light);
+      line-height: 1.65;
+      max-width: 500px;
+    }
+
+    .hero-subtitle {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: var(--cream);
+      opacity: 0.5;
+      text-transform: uppercase;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      padding: 15px 36px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 3px;
+      text-decoration: none;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+      display: inline-block;
+    }
+
+    .btn-primary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: translateX(-100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(196, 30, 58, 0.4);
+    }
+
+    .btn-primary:hover::before {
+      transform: translateX(0);
+    }
+
+    .btn-primary span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      padding: 14px 30px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-decoration: none;
+      text-transform: uppercase;
+      border: 1px solid rgba(200, 169, 110, 0.4);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      background: rgba(184, 134, 11, 0.08);
+    }
+
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .book-3d-wrapper {
+      position: relative;
+      width: 300px;
+      perspective: 1200px;
+    }
+
+    .book-3d {
+      width: 300px;
+      position: relative;
+      transform: rotateY(-15deg) rotateX(3deg);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: book-float 6s ease-in-out infinite;
+    }
+
+    @keyframes book-float {
+
+      0%,
+      100% {
+        transform: rotateY(-15deg) rotateX(3deg) translateY(0px);
+      }
+
+      50% {
+        transform: rotateY(-12deg) rotateX(5deg) translateY(-18px);
+      }
+    }
+
+    .book-3d:hover {
+      transform: rotateY(-5deg) rotateX(2deg) translateY(-10px);
+      animation: none;
+    }
+
+    .book-cover-img {
+      width: 100%;
+      display: block;
+      border-radius: 2px;
+      box-shadow: -20px 20px 60px rgba(0, 0, 0, 0.7), -8px 8px 20px rgba(0, 0, 0, 0.5), 0 0 80px rgba(139, 26, 26, 0.3);
+    }
+
+    .book-3d::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: -22px;
+      bottom: 2px;
+      width: 22px;
+      background: linear-gradient(90deg, #1a0f08, #3d2410, #2a1a0c);
+      transform: rotateY(90deg);
+      transform-origin: right;
+      border-radius: 2px 0 0 2px;
+    }
+
+    .book-glow {
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 55px;
+      background: radial-gradient(ellipse, rgba(196, 30, 58, 0.4), transparent 70%);
+      filter: blur(20px);
+      animation: glow-pulse 6s ease-in-out infinite;
+    }
+
+    @keyframes glow-pulse {
+
+      0%,
+      100% {
+        opacity: 0.5;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    .hero-badge {
+      position: absolute;
+      top: -18px;
+      right: -28px;
+      background: var(--gold);
+      color: var(--black);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      padding: 9px 14px;
+      clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+      white-space: nowrap;
+      animation: badge-float 4s ease-in-out infinite;
+    }
+
+    @keyframes badge-float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-3deg);
+      }
+
+      50% {
+        transform: translateY(-8px) rotate(-3deg);
+      }
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(180deg, var(--gold), transparent);
+      animation: scroll-line 2s ease-in-out infinite;
+    }
+
+    @keyframes scroll-line {
+      0% {
+        transform: scaleY(0);
+        transform-origin: top;
+      }
+
+      50% {
+        transform: scaleY(1);
+        transform-origin: top;
+      }
+
+      51% {
+        transform: scaleY(1);
+        transform-origin: bottom;
+      }
+
+      100% {
+        transform: scaleY(0);
+        transform-origin: bottom;
+      }
+    }
+
+    .scroll-text {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.55;
+    }
+
+    section {
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-eyebrow {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .section-eyebrow::before {
+      content: "";
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: var(--red);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: var(--white);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    /* STAT STRIP */
+    #stat-strip {
+      border-top: 1px solid rgba(184, 134, 11, 0.2);
+      border-bottom: 1px solid rgba(184, 134, 11, 0.2);
+      background: rgba(139, 26, 26, 0.06);
+      padding: 40px 80px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      text-align: center;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.2rem;
+      color: var(--gold-light);
+      line-height: 1;
+      text-shadow: 0 0 40px rgba(218, 165, 32, 0.3);
+    }
+
+    .stat-label {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.5;
+    }
+
+    /* ABOUT */
+    #about {
+      padding: 120px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-photo-frame {
+      position: relative;
+      display: inline-block;
+      margin-left: 30px;
+    }
+
+    .about-photo-frame::before {
+      content: "";
+      position: absolute;
+      top: -18px;
+      left: -18px;
+      right: 18px;
+      bottom: 18px;
+      border: 1px solid var(--gold);
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    .about-photo-frame::after {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      right: -18px;
+      bottom: -18px;
+      background: linear-gradient(135deg, var(--red), var(--blue-deep));
+      opacity: 0.25;
+      z-index: 0;
+    }
+
+    .about-photo {
+      width: 320px;
+      height: 420px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      position: relative;
+      z-index: 1;
+      filter: sepia(10%) contrast(1.1);
+    }
+
+    .about-accent-text {
+      position: absolute;
+      bottom: -25px;
+      right: -45px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      color: var(--red);
+      opacity: 0.07;
+      letter-spacing: -4px;
+      user-select: none;
+      white-space: nowrap;
+      z-index: 0;
+    }
+
+    .about-text-col {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .about-body {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--cream);
+      opacity: 0.82;
+    }
+
+    .about-body p {
+      margin-bottom: 16px;
+    }
+
+    .about-body strong {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .about-pull-quote {
+      border-left: 3px solid var(--red);
+      padding: 18px 26px;
+      background: rgba(139, 26, 26, 0.08);
+      margin: 8px 0;
+    }
+
+    .about-pull-quote p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.18rem;
+      font-style: italic;
+      color: var(--tan-light);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .medals-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .medal-tag {
+      background: rgba(184, 134, 11, 0.12);
+      border: 1px solid rgba(184, 134, 11, 0.3);
+      color: var(--gold-light);
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 7px 14px;
+    }
+
+    /* BOOK */
+    #book {
+      padding: 120px 80px;
+      background: linear-gradient(180deg, rgba(28, 58, 107, 0.06) 0%, rgba(139, 26, 26, 0.06) 100%);
+      border-top: 1px solid rgba(184, 134, 11, 0.15);
+      border-bottom: 1px solid rgba(184, 134, 11, 0.15);
+    }
+
+    .book-section-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .book-details {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .book-title-display {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--white);
+    }
+
+    .book-title-display em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .book-desc {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--cream);
+      opacity: 0.78;
+    }
+
+    .book-pull {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--tan-light);
+      border-left: 3px solid var(--gold);
+      padding-left: 22px;
+      line-height: 1.5;
+    }
+
+    .book-cover-scene {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .book-cover-large {
+      width: 260px;
+      box-shadow: -15px 25px 50px rgba(0, 0, 0, 0.6), 0 0 60px rgba(139, 26, 26, 0.2);
+      border-radius: 2px;
+      transform: perspective(800px) rotateY(-8deg);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .book-cover-large:hover {
+      transform: perspective(800px) rotateY(-2deg) scale(1.03);
+    }
+
+    /* MISSION */
+    #mission {
+      padding: 120px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mission-bg-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18vw;
+      color: var(--white);
+      opacity: 0.02;
+      letter-spacing: -10px;
+      white-space: nowrap;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .mission-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .mission-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+      font-style: italic;
+      line-height: 1.75;
+      color: var(--cream);
+      margin: 40px 0;
+    }
+
+    .mission-quote span {
+      color: var(--gold-light);
+    }
+
+    .mission-attribution {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .mission-attribution::before,
+    .mission-attribution::after {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--red);
+    }
+
+    /* LEGACY */
+    #legacy {
+      padding: 120px 80px;
+      background: rgba(26, 39, 68, 0.08);
+    }
+
+    .legacy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 60px;
+    }
+
+    .legacy-card {
+      background: rgba(10, 8, 6, 0.6);
+      border: 1px solid rgba(184, 134, 11, 0.1);
+      padding: 44px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.4s, background 0.4s;
+      cursor: default;
+    }
+
+    .legacy-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--red), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .legacy-card:hover {
+      border-color: rgba(184, 134, 11, 0.3);
+      background: rgba(139, 26, 26, 0.06);
+    }
+
+    .legacy-card:hover::before {
+      opacity: 1;
+    }
+
+    .legacy-year {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.2rem;
+      color: var(--gold);
+      opacity: 0.22;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .legacy-icon {
+      font-size: 1.6rem;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .legacy-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .legacy-card-body {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: var(--cream);
+      opacity: 0.62;
+    }
+
+    /* CONTACT */
+    #contact {
+      padding: 120px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-left {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .contact-desc {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--cream);
+      opacity: 0.72;
+      max-width: 420px;
+    }
+
+    .contact-info-label {
+      display: block;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.64rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 4px;
+    }
+
+    .contact-info-value {
+      font-size: 0.92rem;
+      color: var(--cream);
+      opacity: 0.82;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .form-label {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.8;
+    }
+
+    .form-input,
+    .form-textarea {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(184, 134, 11, 0.2);
+      color: var(--white);
+      padding: 13px 18px;
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.93rem;
+      outline: none;
+      transition: border-color 0.3s, background 0.3s;
+      width: 100%;
+      resize: none;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--gold-light);
+      background: rgba(184, 134, 11, 0.05);
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--cream);
+      opacity: 0.22;
+    }
+
+    .form-textarea {
+      height: 130px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-submit {
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      padding: 17px 40px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      width: 100%;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+
+    .form-submit::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--gold), var(--tan));
+      transform: translateX(-100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(196, 30, 58, 0.4);
+    }
+
+    .form-submit:hover::before {
+      transform: translateX(0);
+    }
+
+    .form-submit span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-message {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      padding: 14px 18px;
+      border: 1px solid;
+      display: none;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .form-message.success {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: rgba(184, 134, 11, 0.08);
+      display: block;
+    }
+
+    .form-message.error {
+      border-color: var(--red);
+      color: var(--red);
+      background: rgba(196, 30, 58, 0.08);
+      display: block;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(184, 134, 11, 0.2);
+      padding: 60px 80px 40px;
+      background: rgba(10, 8, 6, 0.85);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-brand-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 4px;
+      color: var(--gold-light);
+    }
+
+    .footer-brand-sub {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.63rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.35;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.42;
+      transition: opacity 0.3s, color 0.3s;
+    }
+
+    .footer-links a:hover {
+      opacity: 0.9;
+      color: var(--gold-light);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(184, 134, 11, 0.1);
+      padding-top: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.63rem;
+      letter-spacing: 2px;
+      color: var(--cream);
+      opacity: 0.28;
+      text-transform: uppercase;
+    }
+
+    /* VIDEO SECTION */
+    #video-section {
+      padding: 120px 80px;
+      background: var(--black);
+      border-bottom: 1px solid rgba(184, 134, 11, 0.15);
+    }
+
+    .video-section-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      text-align: center;
+    }
+
+    .video-desc {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--cream);
+      opacity: 0.78;
+      max-width: 600px;
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      aspect-ratio: 16/9;
+      background: #000;
+      border: 1px solid rgba(184, 134, 11, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(139, 26, 26, 0.15);
+      overflow: hidden;
+    }
+
+    .video-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      transition: opacity 0.5s ease;
+    }
+
+    .video-thumbnail {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      filter: brightness(0.85) sepia(12%) contrast(1.05);
+    }
+
+    .video-container:hover .video-thumbnail {
+      transform: scale(1.03);
+    }
+
+    .play-btn {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      background: rgba(139, 26, 26, 0.85);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      box-shadow: 0 0 30px rgba(196, 30, 58, 0.5);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .play-btn svg {
+      width: 32px;
+      height: 32px;
+      margin-left: 4px;
+      transition: transform 0.3s ease;
+    }
+
+    .video-overlay:hover .play-btn {
+      background: var(--red);
+      border-color: var(--gold-light);
+      transform: scale(1.1);
+      box-shadow: 0 0 40px rgba(255, 22, 22, 0.6);
+    }
+
+    .video-overlay:hover .play-btn svg {
+      transform: scale(1.1);
+    }
+
+
+    /* OPTION A: CINEMATIC VIDEO ENHANCEMENTS */
+    .video-container {
+      position: relative;
+      width: 100%;
+      max-width: 840px;
+      aspect-ratio: 16/9;
+      background: #000;
+      border: 1px solid rgba(184, 134, 11, 0.35);
+      border-radius: 4px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 50px rgba(139, 26, 26, 0.25);
+      overflow: hidden;
+      transition: box-shadow 0.5s ease, border-color 0.5s ease;
+    }
+
+    .video-container:hover,
+    .video-container.playing {
+      border-color: rgba(184, 134, 11, 0.6);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95), 0 0 70px rgba(196, 30, 58, 0.35), 0 0 30px rgba(184, 134, 11, 0.2);
+    }
+
+    .video-ambient-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 105%;
+      height: 105%;
+      background: radial-gradient(circle, rgba(196, 30, 58, 0.25) 0%, rgba(184, 134, 11, 0.15) 50%, transparent 70%);
+      filter: blur(40px);
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.6;
+      transition: opacity 0.5s ease;
+    }
+
+    .video-container:hover+.video-ambient-glow,
+    .video-container.playing+.video-ambient-glow {
+      opacity: 1;
+    }
+
+    .video-meta-badge {
+      position: absolute;
+      top: 18px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(10, 8, 6, 0.65);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(184, 134, 11, 0.3);
+      padding: 6px 14px;
+      border-radius: 20px;
+      z-index: 6;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .video-meta-badge.left {
+      left: 18px;
+    }
+
+    .video-meta-badge.right {
+      right: 18px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--red);
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 8px var(--red);
+      animation: badgePulse 2s infinite ease-in-out;
+    }
+
+    @keyframes badgePulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(0.8);
+      }
+    }
+
+    .play-btn-radar {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 1px solid rgba(196, 30, 58, 0.5);
+      animation: radarWave 2.2s infinite cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .play-btn-radar:nth-child(2) {
+      animation-delay: 0.7s;
+    }
+
+    @keyframes radarWave {
+      0% {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: scale(2.2);
+        opacity: 0;
+      }
+    }
+
+    .theater-toggle-btn {
+      margin-top: 18px;
+      background: rgba(184, 134, 11, 0.1);
+      border: 1px solid rgba(184, 134, 11, 0.3);
+      color: var(--cream);
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .theater-toggle-btn:hover {
+      background: var(--red);
+      border-color: var(--gold-light);
+      color: var(--white);
+      box-shadow: 0 0 20px rgba(196, 30, 58, 0.4);
+    }
+
+    body.theater-mode-active #video-section {
+      z-index: 1000;
+      position: relative;
+    }
+
+    .theater-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 3, 2, 0.93);
+      backdrop-filter: blur(12px);
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    body.theater-mode-active .theater-backdrop {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .chapter-timeline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .chapter-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(184, 134, 11, 0.2);
+      color: var(--cream);
+      font-size: 0.82rem;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      opacity: 0.85;
+    }
+
+    .chapter-chip:hover,
+    .chapter-chip.active {
+      background: rgba(139, 26, 26, 0.3);
+      border-color: var(--gold);
+      color: var(--gold-light);
+      opacity: 1;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .chapter-time {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.72rem;
+      color: var(--red);
+      font-weight: bold;
+    }
+
+    .chapter-chip:hover .chapter-time,
+    .chapter-chip.active .chapter-time {
+      color: var(--gold-light);
+    }
+
+    .gsap-fade-up {
+      opacity: 0;
+      transform: translateY(50px);
+    }
+
+    .gsap-fade-left {
+      opacity: 0;
+      transform: translateX(-60px);
+    }
+
+    .gsap-fade-right {
+      opacity: 0;
+      transform: translateX(60px);
+    }
+
+    .gsap-scale-in {
+      opacity: 0;
+      transform: scale(0.88);
+    }
+
+    @media (max-width: 1024px) {
+      nav {
+        padding: 16px 30px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      #hero {
+        grid-template-columns: 1fr;
+        padding: 100px 30px 60px;
+        text-align: center;
+      }
+
+      .hero-left {
+        align-items: center;
+      }
+
+      .hero-eyebrow {
+        justify-content: center;
+      }
+
+      #stat-strip {
+        padding: 30px;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      #about {
+        grid-template-columns: 1fr;
+        padding: 80px 30px;
+      }
+
+      .about-photo-frame {
+        margin-left: 0;
+      }
+
+      .about-photo {
+        width: 100%;
+        max-height: 360px;
+      }
+
+      .book-section-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .book-cover-scene {
+        order: -1;
+      }
+
+      #book,
+      #video-section,
+      #mission,
+      #legacy {
+        padding: 80px 30px;
+      }
+
+      .legacy-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #contact {
+        grid-template-columns: 1fr;
+        padding: 80px 30px;
+      }
+
+      footer {
+        padding: 40px 30px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <canvas id="bg-canvas"></canvas>
+  <nav>
+    <div class="nav-brand">
+      <h3>Pastor Emeritus Paul Buntyn</h3>
+      <h6 style="color: white;">2B OUR HARLEM LEGACY LLC</h6>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#book">The Book</a></li>
+      <li><a href="#mission">Mission</a></li>
+      <li><a href="#legacy">Legacy</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <main>
+    <section id="hero">
+      <div class="hero-left">
+        <p class="hero-eyebrow gsap-fade-up">Author &amp; Pastor Emeritus</p>
+        <h1 class="hero-name gsap-fade-up">Pastor<br>Emeritus<br><em>Paul Buntyn</em></h1>
+        <div class="hero-divider gsap-fade-up">
+          <div class="hero-divider-line"></div>
+          <span class="hero-divider-ornament">&#10022;</span>
+          <div class="hero-divider-line"></div>
+        </div>
+        <p class="hero-tagline gsap-fade-up">From the streets of Harlem to the bush of Vietnam &#8212; a life forged in
+          fire, redeemed by faith, and devoted to legacy.</p>
+        <p class="hero-subtitle gsap-fade-up">Harlem, New York &nbsp;&middot;&nbsp; San Marcos, Texas
+          &nbsp;&middot;&nbsp; U.S. Marine Corps Veteran</p>
+        <div class="hero-cta-row gsap-fade-up">
+          <a href="https://www.barnesandnoble.com/w/life-lessons-from-the-streets-of-harlem-and-bush-of-vietnam-paul-buntyn/1150775628?ean=2940185290682" target="_blank"
+            class="btn-primary"><span>Get The Book</span></a>
+          <a href="#contact" class="btn-outline">Connect</a>
+        </div>
+      </div>
+      <div class="hero-right gsap-scale-in">
+        <div class="book-3d-wrapper">
+          <div class="book-3d" id="book3d">
+            <div class="hero-badge">Now Available</div>
+            <img src="Front Cover Updated.jpg" class="book-cover-img"
+              alt="Life Lesson from the Streets of Harlem & The Bush of Vietnam">
+          </div>
+          <div class="book-glow"></div>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <div class="scroll-line"></div>
+        <span class="scroll-text">Scroll</span>
+      </div>
+    </section>
+
+    <div id="stat-strip">
+      <div class="stat-item"><span class="stat-number gsap-fade-up" data-count="2">0</span><span
+          class="stat-label">Purple Hearts</span></div>
+      <div class="stat-item"><span class="stat-number gsap-fade-up" data-count="64">0</span><span
+          class="stat-label">Acres of Vision Land</span></div>
+      <div class="stat-item"><span class="stat-number gsap-fade-up" data-count="6">0</span><span
+          class="stat-label">Children &amp; Family</span></div>
+      <div class="stat-item"><span class="stat-number gsap-fade-up" data-count="35">0</span><span
+          class="stat-label">Years of Ministry</span></div>
+    </div>
+
+    <section id="about">
+      <div class="about-photo-col">
+        <div class="about-photo-frame gsap-fade-left">
+          <img src="./Paul-Bunty.avif" class="about-photo" alt="Pastor Paul Buntyn">
+          <div class="about-accent-text">HARLEM</div>
+        </div>
+      </div>
+      <div class="about-text-col">
+        <p class="section-eyebrow gsap-fade-up">The Man Behind The Words</p>
+        <h2 class="section-title gsap-fade-up">A Life Written<br>in <em>Blood &amp; Grace</em></h2>
+        <div class="about-body gsap-fade-up">
+          <p>Paul Buntyn was the <strong>fourth of eight children</strong> born to William and Bernice Buntyn on August
+            12, 1948, in Harlem, New York &#8212; raised by his grandmother, Emma Lee Buntyn, on streets that would
+            become the lexicon of his life. He was graduated from the New York public school system as an
+            <strong>aviation mechanic</strong> in 1966, having played in the famed Rucker Basketball Tournament.
+          </p>
+          <p>Recruited to attend Maryland Eastern Shore University on a basketball scholarship, his trajectory was
+            interrupted by a different recruiter: the draft into the <strong>United States Marine Corps</strong>. While
+            serving a tour in Vietnam, he was engaged in combat where a single gunshot wound to the head left him
+            paralyzed from the neck down.</p>
+        </div>
+        <div class="about-pull-quote gsap-fade-up">
+          <p>"Through this tragedy, Pastor Buntyn experienced the miraculous healing power of God &#8212; a testimony
+            that would become the cornerstone of his ministry."</p>
+        </div>
+        <div class="about-body gsap-fade-up">
+          <p>He was awarded <strong>two Purple Hearts</strong>, the Vietnamese Citation of Valor, a Bronze Star, and an
+            Honorable Discharge. From Vietnam to the pulpit &#8212; to San Antonio, to San Marcos, to 64.68 acres of
+            vision. Married to Jo Ann (Queen) Buntyn. Father of six. Still building. Still teaching.</p>
+        </div>
+        <div class="medals-row gsap-fade-up">
+          <span class="medal-tag">Purple Heart &#215; 2</span>
+          <span class="medal-tag">Bronze Star</span>
+          <span class="medal-tag">Vietnamese Citation of Valor</span>
+          <span class="medal-tag">Honorable Discharge</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="book">
+      <div class="book-section-inner">
+        <div class="book-details">
+          <p class="section-eyebrow gsap-fade-up">The Book</p>
+          <h2 class="section-title gsap-fade-up">Life Lesson From<br><em>The Streets of Harlem</em><br>&amp; The Bush of
+            Vietnam</h2>
+          <p class="book-pull gsap-fade-up">What survival teaches &#8212; what faith cements &#8212; what legacy
+            demands.</p>
+          <p class="book-desc gsap-fade-up">This is not merely a memoir. It is a testament &#8212; a lexicon forged in
+            the alleyways of Harlem and the dense canopy of Southeast Asia. Pastor Buntyn draws from a life of
+            extraordinary contrast: the basketball courts of the Rucker Tournament, the foxholes of Vietnam, the
+            hospital bed where God intervened, and decades of pulpit ministry.</p>
+          <p class="book-desc gsap-fade-up">Each lesson is an offering &#8212; a disciplined, articulate transfer of
+            hard-won wisdom to those willing to receive it. This is a text for the stubborn, the struggling, and the
+            seeking. A nerdish linguist in love with the English language, Pastor Buntyn lets his mastery of words serve
+            those who need them most.</p>
+          <div class="hero-cta-row gsap-fade-up" style="margin-top: 10px;">
+            <a href="https://www.barnesandnoble.com/w/life-lessons-from-the-streets-of-harlem-and-bush-of-vietnam-paul-buntyn/1150775628?ean=2940185290682" target="_blank"
+              class="btn-primary"><span>Order Your Copy</span></a>
+          </div>
+        </div>
+        <div class="book-cover-scene gsap-scale-in">
+          <img src="Front Cover Updated.jpg" class="book-cover-large" alt="Book Cover">
+        </div>
+      </div>
+    </section>
+
+    <section id="video-section">
+      <div class="video-section-inner">
+        <p class="section-eyebrow gsap-fade-up">Documentary</p>
+        <h2 class="section-title gsap-fade-up">Watch The <em>Story</em> Fold</h2>
+        <p class="video-desc gsap-fade-up">From the alleyways of Harlem to the dense canopy of Southeast Asia, witness a
+          testament of duty, faith, and pulpit ministry in this short documentary.</p>
+        <div class="video-wrapper gsap-scale-in"
+          style="position: relative; display: flex; flex-direction: column; align-items: center;">
+          <div class="video-container" id="videoContainer">
+            <video id="harlem-video" src="Life Lessons from Harlem to Vietnam_1080p_caption.mp4" playsinline
+              controls></video>
+            <div class="video-overlay" id="videoOverlay">
+              <div class="video-meta-badge left">
+                <span class="badge-dot"></span>
+                <span>Official Trailer</span>
+              </div>
+              <div class="video-meta-badge right">
+                <span>HD Stereo</span>
+              </div>
+              <img src="Thumbnail Updated.jpg" class="video-thumbnail" alt="Video Thumbnail">
+              <div class="play-btn">
+                <div class="play-btn-radar"></div>
+                <div class="play-btn-radar"></div>
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 5V19L19 12L8 5Z" fill="currentColor" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="video-ambient-glow"></div>
+
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <button class="theater-toggle-btn" id="theaterToggle">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <span>Theater Mode</span>
+            </button>
+          </div>
+
+          <!-- Story Chapters / Timeline Chips -->
+          <div class="chapter-timeline gsap-fade-up">
+            <button class="chapter-chip" data-time="0">
+              <span class="chapter-time">00:00</span>
+              <span>Harlem Roots</span>
+            </button>
+            <button class="chapter-chip" data-time="45">
+              <span class="chapter-time">00:45</span>
+              <span>Vietnam Duty</span>
+            </button>
+            <button class="chapter-chip" data-time="105">
+              <span class="chapter-time">01:45</span>
+              <span>Miraculous Healing</span>
+            </button>
+            <button class="chapter-chip" data-time="165">
+              <span class="chapter-time">02:45</span>
+              <span>35 Years Ministry</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission">
+      <div class="mission-bg-text">PURPOSE</div>
+      <div class="mission-inner">
+        <p class="section-eyebrow gsap-fade-up" style="justify-content:center;">The Mission</p>
+        <h2 class="section-title gsap-fade-up" style="text-align:center;">A <em>Purpose</em> Spoken Plain</h2>
+        <blockquote class="mission-quote gsap-fade-up">
+          "To be an authentic, reachable resource &#8212; to empower all to live a life of fulfillment; knowing that
+          <span>God loves us that much</span>. And to provide the opportunity to pour into others what experience has
+          taught me for the benefit of others."
+        </blockquote>
+        <p class="mission-attribution gsap-fade-up">Pastor Emeritus Paul Buntyn</p>
+      </div>
+    </section>
+
+    <section id="legacy">
+      <p class="section-eyebrow gsap-fade-up">Chapters of a Life</p>
+      <h2 class="section-title gsap-fade-up">The <em>Legacy</em> Arc</h2>
+      <div class="legacy-grid">
+        <div class="legacy-card gsap-fade-up">
+          <div class="legacy-year">1948</div>
+          <span class="legacy-icon">&#127751;</span>
+          <h3 class="legacy-card-title">Born in Harlem, New York</h3>
+          <p class="legacy-card-body">Fourth of eight children, raised by grandmother Emma Lee Buntyn. The streets of
+            Harlem became his first classroom &#8212; a city encoded in his marrow, shaping the voice that would one day
+            pour into thousands.</p>
+        </div>
+        <div class="legacy-card gsap-fade-up">
+          <div class="legacy-year">1966</div>
+          <span class="legacy-icon">&#127941;</span>
+          <h3 class="legacy-card-title">Rucker Tournament &amp; The Draft</h3>
+          <p class="legacy-card-body">Aviation mechanic. Rucker Basketball Tournament. A scholarship to Maryland Eastern
+            Shore University by Dr. Warren Morgan
+            &#8212; interrupted by the United States Marine Corps. One trajectory ended; another, ordained, began.</p>
+        </div>
+        <div class="legacy-card gsap-fade-up">
+          <div class="legacy-year">Vietnam</div>
+          <span class="legacy-icon">&#11088;</span>
+          <h3 class="legacy-card-title">The Crucible &#8212; The Miracle</h3>
+          <p class="legacy-card-body">Shot in the head in combat. Paralyzed from the neck down. Then healed &#8212;
+            through an act that defies medical explanation. Two Purple Hearts. A Bronze Star. A man irrevocably changed.
+          </p>
+        </div>
+        <div class="legacy-card gsap-fade-up">
+          <div class="legacy-year">1988</div>
+          <span class="legacy-icon">&#9993;</span>
+          <h3 class="legacy-card-title">Called to Greater Bethel</h3>
+          <p class="legacy-card-body">After ministry in San Antonio, called as pastor of Greater Bethel Baptist Church
+            in San Marcos, Texas. Five years of spiritual and numerical growth. Holy Spirit. Praise. Worship.
+            Relationship with the Savior made tangible.</p>
+        </div>
+        <div class="legacy-card gsap-fade-up">
+          <div class="legacy-year">64ac</div>
+          <span class="legacy-icon">&#127807;</span>
+          <h3 class="legacy-card-title">The Vision &#8212; ALCC</h3>
+          <p class="legacy-card-body">64.68 acres purchased. The plan: a Central Worship Center, an accredited Christian
+            school and seminary, a Drug Rehabilitation Center, and a facility for the homeless. Nothing, it is promised,
+            will be impossible.</p>
+        </div>
+        <div class="legacy-card gsap-fade-up">
+          <div class="legacy-year">Now</div>
+          <span class="legacy-icon">&#128214;</span>
+          <h3 class="legacy-card-title">The Book &#8212; The Pour</h3>
+          <p class="legacy-card-body">Married to Jo Ann (Queen) Buntyn. Father of six. Still teaching. Still building.
+            Still moving the needle on those who resist. The book is the latest offering &#8212; for the stubborn, the
+            struggling, the seeking.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-left">
+        <p class="section-eyebrow gsap-fade-up">Get In Touch</p>
+        <h2 class="section-title gsap-fade-up">Connect with<br><em>The Pastor</em></h2>
+        <p class="contact-desc gsap-fade-up">Whether you seek a word, a book, a speaking engagement, or simply a
+          conversation &#8212; reach out. The door has always been open.</p>
+        <div class="gsap-fade-up">
+          <span class="contact-info-label">Organization</span>
+          <p class="contact-info-value">2B Our Harlem Legacy LLC</p>
+        </div>
+        <div class="gsap-fade-up">
+          <span class="contact-info-label">Ministry Base</span>
+          <p class="contact-info-value">San Marcos, Texas &nbsp;&middot;&nbsp; Rooted in Harlem, New York</p>
+        </div>
+        <div class="gsap-fade-up">
+          <span class="contact-info-label">Speaking &amp; Engagements</span>
+          <p class="contact-info-value">Available for speaking engagements, church services, and educational seminars
+          </p>
+        </div>
+      </div>
+      <div class="gsap-fade-right">
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="firstName">First Name</label>
+              <input type="text" id="firstName" class="form-input" placeholder="Your first name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lastName">Last Name</label>
+              <input type="text" id="lastName" class="form-input" placeholder="Your last name" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input type="email" id="email" class="form-input" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="subject">Subject</label>
+            <input type="text" id="subject" class="form-input" placeholder="Book inquiry, speaking, ministry..."
+              required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">Message</label>
+            <textarea id="message" class="form-textarea" placeholder="Write your message here..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit"><span>Send Message</span></button>
+          <div class="form-message" id="formMessage"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-brand-name">Pastor Emeritus Paul Buntyn</span>
+        <span class="footer-brand-sub">2B Our Harlem Legacy LLC &nbsp;&middot;&nbsp; Harlem Born &middot; Texas Built
+          &middot; Faith Driven</span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#book">The Book</a></li>
+        <li><a href="#video-section">Documentary</a></li>
+        <li><a href="#mission">Mission</a></li>
+        <li><a href="#legacy">Legacy</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">&copy; 2024 2B Our Harlem Legacy LLC &#8212; All Rights Reserved</span>
+      <span class="footer-copy">Harlem, New York &nbsp;&middot;&nbsp; San Marcos, Texas</span>
+    </div>
+  </footer>
+
+  <script>
+    // CUSTOM CURSOR
+    const cursor = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX; mouseY = e.clientY;
+      cursor.style.left = mouseX + 'px';
+      cursor.style.top = mouseY + 'px';
+    });
+    function animateRing() {
+      ringX += (mouseX - ringX) * 0.12;
+      ringY += (mouseY - ringY) * 0.12;
+      cursorRing.style.left = ringX + 'px';
+      cursorRing.style.top = ringY + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+    document.querySelectorAll('a, button, .legacy-card').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+        cursor.style.background = 'var(--gold-light)';
+        cursorRing.style.borderColor = 'var(--red)';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+        cursor.style.background = 'var(--red)';
+        cursorRing.style.borderColor = 'var(--gold)';
+      });
+    });
+
+    // THREE.JS BACKGROUND
+    (function () {
+      const canvas = document.getElementById('bg-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setClearColor(0x000000, 0);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.z = 5;
+
+      const count = 200;
+      const pos = new Float32Array(count * 3);
+      const col = new Float32Array(count * 3);
+      const palette = [[0.72, 0.53, 0.04], [0.77, 0.12, 0.23], [0.11, 0.23, 0.42], [0.78, 0.66, 0.43]];
+      for (let i = 0; i < count; i++) {
+        pos[i * 3] = (Math.random() - .5) * 24;
+        pos[i * 3 + 1] = (Math.random() - .5) * 20;
+        pos[i * 3 + 2] = (Math.random() - .5) * 10 - 2;
+        const c = palette[Math.floor(Math.random() * palette.length)];
+        col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      const mat = new THREE.PointsMaterial({ size: 0.038, vertexColors: true, transparent: true, opacity: 0.55 });
+      const particles = new THREE.Points(geo, mat);
+      scene.add(particles);
+
+      for (let i = 0; i < 5; i++) {
+        const lg = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(-14, (i - 2.5) * 3, -3), new THREE.Vector3(14, (i - 2.5) * 3, -3)
+        ]);
+        scene.add(new THREE.Line(lg, new THREE.LineBasicMaterial({ color: i % 2 === 0 ? 0x8B1A1A : 0x1C3A6B, transparent: true, opacity: 0.05 })));
+      }
+
+      let scrollY = 0;
+      window.addEventListener('scroll', () => { scrollY = window.scrollY; });
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      let t = 0;
+      (function animate() {
+        requestAnimationFrame(animate);
+        t += 0.004;
+        particles.rotation.y = t * 0.07;
+        particles.rotation.x = t * 0.025;
+        camera.position.y = -scrollY * 0.0007;
+        renderer.render(scene, camera);
+      })();
+    })();
+
+    // GSAP
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray('#hero .gsap-fade-up').forEach((el, i) => {
+      gsap.to(el, { opacity: 1, y: 0, duration: 1, delay: i * 0.14, ease: 'power3.out' });
+    });
+    gsap.to('#hero .gsap-scale-in', { opacity: 1, scale: 1, duration: 1.2, delay: 0.35, ease: 'power3.out' });
+
+    function scrollAnim(selector, props) {
+      gsap.utils.toArray(selector).forEach(el => {
+        gsap.to(el, { scrollTrigger: { trigger: el, start: 'top 86%', toggleActions: 'play none none none' }, ...props });
+      });
+    }
+    scrollAnim('.gsap-fade-up:not(#hero .gsap-fade-up)', { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' });
+    scrollAnim('.gsap-fade-left', { opacity: 1, x: 0, duration: 1, ease: 'power3.out' });
+    scrollAnim('.gsap-fade-right', { opacity: 1, x: 0, duration: 1, ease: 'power3.out' });
+    scrollAnim('.gsap-scale-in:not(#hero .gsap-scale-in)', { opacity: 1, scale: 1, duration: 1, ease: 'power3.out' });
+
+    ScrollTrigger.create({
+      trigger: '#stat-strip', start: 'top 80%',
+      onEnter: () => {
+        document.querySelectorAll('[data-count]').forEach(el => {
+          const t = parseInt(el.dataset.count);
+          gsap.to({ v: 0 }, { v: t, duration: 2, ease: 'power2.out', onUpdate: function () { el.textContent = Math.round(this.targets()[0].v); } });
+        });
+      }
+    });
+
+    gsap.utils.toArray('.legacy-card').forEach((card, i) => {
+      gsap.to(card, {
+        scrollTrigger: { trigger: card, start: 'top 88%', toggleActions: 'play none none none' },
+        opacity: 1, y: 0, duration: 0.7, delay: (i % 3) * 0.1, ease: 'power3.out'
+      });
+    });
+
+    // Book tilt
+    const book3d = document.getElementById('book3d');
+    if (book3d) {
+      document.addEventListener('mousemove', (e) => {
+        const r = book3d.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
+        const dy = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
+        gsap.to(book3d, { rotateY: -15 + dx * 22, rotateX: 3 - dy * 12, duration: 1.2, ease: 'power2.out', overwrite: 'auto' });
+      });
+    }
+
+    // Contact form
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const btn = this.querySelector('.form-submit');
+      const msg = document.getElementById('formMessage');
+      btn.querySelector('span').textContent = 'Sending...';
+      btn.disabled = true;
+      setTimeout(() => {
+        msg.className = 'form-message success';
+        msg.textContent = 'MESSAGE RECEIVED — Thank you for reaching out. Pastor Buntyn will respond personally.';
+        btn.querySelector('span').textContent = 'Message Sent';
+        this.reset();
+        setTimeout(() => { btn.querySelector('span').textContent = 'Send Message'; btn.disabled = false; }, 5000);
+      }, 1500);
+    });
+
+    // Option A: Video Theater Mode, Overlay & Chapter Seeking
+    const harlemVideo = document.getElementById('harlem-video');
+    const videoOverlay = document.getElementById('videoOverlay');
+    const videoContainer = document.getElementById('videoContainer');
+    const theaterToggle = document.getElementById('theaterToggle');
+    const chapterChips = document.querySelectorAll('.chapter-chip');
+
+    let theaterBackdrop = document.querySelector('.theater-backdrop');
+    if (!theaterBackdrop) {
+      theaterBackdrop = document.createElement('div');
+      theaterBackdrop.className = 'theater-backdrop';
+      document.body.appendChild(theaterBackdrop);
+    }
+
+    function playTrailer() {
+      if (videoOverlay) {
+        videoOverlay.style.opacity = '0';
+        setTimeout(() => {
+          videoOverlay.style.display = 'none';
+        }, 500);
+      }
+      if (videoContainer) {
+        videoContainer.classList.add('playing');
+      }
+      harlemVideo.play();
+    }
+
+    if (harlemVideo && videoOverlay) {
+      videoOverlay.addEventListener('click', playTrailer);
+
+      harlemVideo.addEventListener('ended', () => {
+        videoOverlay.style.display = 'flex';
+        setTimeout(() => {
+          videoOverlay.style.opacity = '1';
+        }, 50);
+        if (videoContainer) {
+          videoContainer.classList.remove('playing');
+        }
+        if (document.body.classList.contains('theater-mode-active')) {
+          toggleTheaterMode();
+        }
+      });
+    }
+
+    function toggleTheaterMode() {
+      const isActive = document.body.classList.toggle('theater-mode-active');
+      const btnSpan = theaterToggle.querySelector('span');
+      if (isActive) {
+        btnSpan.textContent = 'Exit Theater Mode';
+      } else {
+        btnSpan.textContent = 'Theater Mode';
+      }
+    }
+
+    if (theaterToggle) {
+      theaterToggle.addEventListener('click', toggleTheaterMode);
+    }
+    if (theaterBackdrop) {
+      theaterBackdrop.addEventListener('click', () => {
+        if (document.body.classList.contains('theater-mode-active')) {
+          toggleTheaterMode();
+        }
+      });
+    }
+
+    chapterChips.forEach(chip => {
+      chip.addEventListener('click', function () {
+        const time = parseFloat(this.dataset.time);
+        chapterChips.forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        playTrailer();
+        harlemVideo.currentTime = time;
+      });
+    });
+  </script>
+</body>
+
+</html>
